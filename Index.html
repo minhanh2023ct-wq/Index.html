@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng xếp hạng Goose Goose Duck | Những Con Ngỗng Nổi Loạn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1d1233; --plum:#2c1b4d; --lilac:#b79cf0; --cream:#fff4d6;
+  --gold:#ffc83d; --silver:#d6dbe8; --bronze:#e8955a; --beak:#ff9a3c;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--cream);font-family:'Be Vietnam Pro',sans-serif;line-height:1.6;
+  background-image:radial-gradient(circle at 20% 0,#3b2468 0,transparent 45%),radial-gradient(circle at 90% 30%,#2a1850 0,transparent 40%)}
+h1,h2,h3,.name{font-family:'Baloo 2',sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+/* Hero */
+.hero{position:relative;padding:56px 0 40px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url("room.jpg") center/cover;opacity:.22}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--night))}
+.hero .wrap{position:relative;z-index:1}
+.hero img{width:min(420px,86%);border-radius:28px;border:4px solid var(--cream);box-shadow:0 14px 0 var(--plum)}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.1;margin-top:28px;font-weight:800}
+.hero p{color:var(--lilac);margin-top:10px;font-size:1.05rem}
+
+h2{font-size:1.6rem;margin:44px 0 18px;font-weight:700}
+
+/* Podium */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end}
+.pod{background:var(--plum);border:3px solid var(--c);border-radius:22px 22px 8px 8px;padding:18px 10px 20px;text-align:center;position:relative}
+.pod .medal{width:54px;height:54px;border-radius:50%;background:var(--c);color:var(--night);font:800 1.7rem 'Baloo 2';display:grid;place-items:center;margin:-40px auto 8px;border:3px solid var(--night)}
+.pod .name{font-size:clamp(1.15rem,4.6vw,1.8rem);font-weight:800;overflow-wrap:anywhere;line-height:1.15}
+.pod .tag{font-size:.85rem;color:var(--lilac);margin-top:6px}
+.p1{--c:var(--gold);padding-top:34px;padding-bottom:40px;background:linear-gradient(#4a2f7e,var(--plum))}
+.p1 .crown{font-size:2rem;position:absolute;top:-42px;left:50%;transform:translateX(-50%) rotate(-8deg)}
+.p1 .medal{margin-top:-18px}
+.p2{--c:var(--silver)} .p3{--c:var(--bronze)}
+
+/* Top 4-5 and the rest */
+.list{list-style:none;padding:0;display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:var(--plum);border-radius:16px;padding:12px 16px;border-left:6px solid var(--lilac)}
+.row .rank{font:800 1.4rem 'Baloo 2';width:2.2rem;text-align:center;color:var(--beak)}
+.row .name{font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+.row .tag{margin-left:auto;font-size:.85rem;color:var(--lilac);text-align:right}
+.row.big{border-left-color:var(--beak);padding:16px}
+.row.big .name{font-size:1.4rem}
+.row:focus-within,.row:hover{background:#3a2465}
+
+footer{text-align:center;color:var(--lilac);padding:48px 18px 36px;font-size:.9rem}
+@media(max-width:520px){.row .tag{display:none}.pod{padding-inline:6px}}
+@media(prefers-reduced-motion:no-preference){.p1 .crown{animation:bob 2.4s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateX(-50%) rotate(-8deg) translateY(-6px)}}
+
+/* Avatar + điểm */
+.pod{margin-top:56px;padding-top:0}
+.avw{position:relative;width:var(--s,84px);height:var(--s,84px);margin:calc(var(--s,84px)/-2) auto 12px}
+.p1{--s:116px;padding-top:0}.p2,.p3{--s:88px}
+.p1 .crown{top:-96px}
+.av{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--c);background:var(--night);display:block}
+.pod .medal{position:absolute;right:-8px;bottom:-6px;margin:0;width:36px;height:36px;font-size:1.2rem}
+.p1 .medal{margin-top:0}
+.pts{font:800 1.25rem 'Baloo 2';color:var(--gold);margin-top:2px}
+.pts small{font:500 .75rem 'Be Vietnam Pro';color:var(--lilac)}
+.row .av{width:48px;height:48px;border-width:3px;border-color:var(--beak);flex:none}
+.row .duck{width:48px;height:48px;border-radius:50%;background:#3a2465;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.row .pts{margin:0 0 0 12px;white-space:nowrap}
+.row .tag{margin-left:auto}
+/* Admin */
+.ghost{background:none;border:2px solid var(--lilac);color:var(--lilac);border-radius:999px;padding:6px 16px;font:600 .9rem 'Be Vietnam Pro';cursor:pointer;margin-top:14px}
+.ghost:hover,.ghost:focus-visible{background:var(--lilac);color:var(--night)}
+.admin{background:var(--plum);border:3px dashed var(--beak);border-radius:20px;padding:6px 18px 20px;margin-top:40px}
+.admin h2{margin-top:14px}
+.edit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.edit-grid label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--night);border-radius:12px;padding:8px 12px}
+.edit-grid input{width:92px;background:var(--plum);color:var(--cream);border:2px solid var(--lilac);border-radius:8px;padding:6px 8px;font:600 1rem 'Be Vietnam Pro'}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btns .ghost{margin:0}
+.note{color:var(--lilac);font-size:.85rem;margin-top:12px}
+dialog{background:var(--plum);color:var(--cream);border:3px solid var(--beak);border-radius:20px;padding:22px;max-width:320px;width:calc(100% - 36px);margin:auto}
+dialog::backdrop{background:#000a}
+dialog input{width:100%;padding:10px;border-radius:10px;border:2px solid var(--lilac);background:var(--night);color:var(--cream);font:1rem 'Be Vietnam Pro';margin:12px 0 6px}
+#err{color:#ff8a8a;min-height:1.4em;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="hero.jpg" alt="Năm chú ngỗng Goose Goose Duck">
+    <h1>Những Con Ngỗng Nổi Loạn</h1>
+    <p>Bảng xếp hạng cao thủ Goose Goose Duck (Vua Vịt) của làng</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Top 3 của làng</h2>
+  <div class="podium" id="podium"></div>
+
+  <h2>Top 4 và 5</h2>
+  <ol class="list" id="top5"></ol>
+
+  <h2>Những người còn lại</h2>
+  <ol class="list" id="rest"></ol>
+</main>
+
+<section class="wrap admin" id="admin" hidden>
+  <h2>Chỉnh điểm (Admin)</h2>
+  <div class="edit-grid" id="editGrid"></div>
+  <div class="btns">
+    <button class="ghost" id="copyBtn">Sao chép dữ liệu</button>
+    <button class="ghost" id="resetBtn">Đặt lại điểm gốc</button>
+    <button class="ghost" id="logoutBtn">Thoát admin</button>
+  </div>
+  <p class="note" id="msg">Điểm tự lưu trong trình duyệt này. Muốn mọi người cùng thấy, bấm "Sao chép dữ liệu" rồi dán vào danh sách DEFAULT trong file index.html trên GitHub.</p>
+</section>
+<footer>Làng Những Con Ngỗng Nổi Loạn. Cạp cạp, hẹn gặp lại ở ván sau!<br>
+  <button class="ghost" id="adminBtn">🔒 Admin</button></footer>
+<dialog id="dlg"><form method="dialog" id="loginForm">
+  <h3>Đăng nhập admin</h3>
+  <input type="password" id="pw" placeholder="Mật khẩu" autocomplete="current-password" required>
+  <div id="err" role="alert"></div>
+  <div class="btns"><button class="ghost" value="ok">Vào</button><button class="ghost" type="button" id="cancel">Hủy</button></div>
+</form></dialog>
+
+<script>
+const HASH = "3c4e8d7e934f338fc71659ab1f3f7e4445fea63aa2ae93aced3ad5db462bb38f";
+const AV = {zuex:"zuex.jpg",puxingiu:"puxingiu.jpg",babi:"babi.jpg",meocam:"meocam.jpg",zanlist:"zanlist.jpg"};
+/* Danh sách gốc. Xếp hạng tự động theo điểm (cao nhất đứng đầu). */
+const DEFAULT = [
+  {id:"zuex",name:"Zuex",pts:1250,tag:"Ngỗng Vàng của làng",av:1},
+  {id:"puxingiu",name:"Puxingiu",pts:1180,tag:"Á quân",av:1},
+  {id:"babi",name:"Babi mao",pts:1120,tag:"Huy chương đồng",av:1},
+  {id:"meocam",name:"Mèo cam",pts:1040,tag:"Ngỗng mèo",av:1},
+  {id:"zanlist",name:"Zanlist",pts:980,tag:"Ngỗng bí ẩn",av:1},
+  {id:"r1",name:"Phúc Nguyên",pts:900},{id:"r2",name:"Phềnh@",pts:860},
+  {id:"r3",name:"chú phó mê gái !!!",pts:820},{id:"r4",name:"việt miximoi",pts:780},
+  {id:"r5",name:"Harly",pts:740},{id:"r6",name:"nhtxinhtrai",pts:700},
+  {id:"r7",name:"Ma Túy Đá",pts:660},{id:"r8",name:"vinhbiet",pts:620},
+  {id:"r9",name:"Fish",pts:580},{id:"r10",name:"Tuệ Nghi",pts:540}
+];
+const KEY = "nnn_scores_v1";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let players = DEFAULT.map(p => ({...p}));
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s) players.forEach(p => { if (typeof s[p.id] === "number") p.pts = s[p.id]; }); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(players.map(p => [p.id,p.pts])))); } catch(e){} };
+
+const avatar = (p, cls) => p.av ? `<img class="av ${cls||''}" src="${AV[p.id]}" alt="Vịt của ${esc(p.name)}">` : `<span class="duck" aria-hidden="true">🦆</span>`;
+
+function render(){
+  const s = [...players].sort((a,b) => b.pts - a.pts);
+  document.getElementById('podium').innerHTML = [1,0,2].map(i => { const p = s[i], r = i+1;
+    return `<div class="pod p${r}">${r===1?'<span class="crown" aria-hidden="true">👑</span>':''}
+      <div class="avw">${avatar(p)}<div class="medal">${r}</div></div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="pts">${p.pts} <small>điểm</small></div>
+      <div class="tag">${esc(p.tag||'')}</div></div>`; }).join('');
+  const row = (p,r,big) => `<li class="row${big?' big':''}"><span class="rank">${r}</span>${avatar(p)}
+    <span class="name">${esc(p.name)}</span><span class="tag">${esc(p.tag||'')}</span>
+    <span class="pts">${p.pts} <small>điểm</small></span></li>`;
+  document.getElementById('top5').innerHTML = s.slice(3,5).map((p,i) => row(p,i+4,true)).join('');
+  document.getElementById('rest').innerHTML = s.slice(5).map((p,i) => row(p,i+6,false)).join('');
+}
+
+/* Admin */
+const $ = id => document.getElementById(id);
+const dlg = $('dlg'), err = $('err');
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2,'0')).join('');
+
+function openAdmin(){
+  $('editGrid').innerHTML = players.map(p => `<label>${esc(p.name)}<input type="number" step="1" data-id="${p.id}" value="${p.pts}"></label>`).join('');
+  $('admin').hidden = false; $('admin').scrollIntoView({behavior:'smooth'});
+}
+$('editGrid').addEventListener('input', e => {
+  const p = players.find(x => x.id === e.target.dataset.id), v = parseInt(e.target.value, 10);
+  if (p && !isNaN(v)) { p.pts = v; save(); render(); }
+});
+$('adminBtn').onclick = () => { $('pw').value = ''; err.textContent = ''; dlg.showModal(); };
+$('cancel').onclick = () => dlg.close();
+$('loginForm').addEventListener('submit', async e => {
+  if (e.submitter && e.submitter.id === 'cancel') return;
+  e.preventDefault();
+  if (!window.crypto || !crypto.subtle) { err.textContent = 'Hãy mở web bằng link https (GitHub Pages).'; return; }
+  if (await sha($('pw').value) === HASH) { dlg.close(); openAdmin(); }
+  else { err.textContent = 'Sai mật khẩu, thử lại nhé.'; $('pw').select(); }
+});
+$('logoutBtn').onclick = () => { $('admin').hidden = true; };
+$('resetBtn').onclick = () => { if (confirm('Đặt lại toàn bộ điểm về ban đầu?')) { players = DEFAULT.map(p => ({...p})); save(); render(); openAdmin(); } };
+$('copyBtn').onclick = async () => {
+  const txt = JSON.stringify(players.map(p => ({id:p.id,name:p.name,pts:p.pts})), null, 1);
+  try { await navigator.clipboard.writeText(txt); $('msg').textContent = 'Đã sao chép. Dán vào Zalo/ghi chú để cập nhật điểm lên GitHub.'; }
+  catch(e) { prompt('Sao chép đoạn dữ liệu này:', txt); }
+};
+render();
+</script>
+</body>
+</html>
